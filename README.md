@@ -9,7 +9,7 @@ speaks plain HTTP/1.1 WebSocket on `$PORT`. You get a managed HTTPS hostname and
 The published image reference looks like:
 
 ```
-docker.io/NAMESPACE/vless-cloudrun:latest
+docker.io/bingosediny/vless-cloudrun:latest
 ```
 
 ---
@@ -17,7 +17,7 @@ docker.io/NAMESPACE/vless-cloudrun:latest
 ## البدء السريع
 
 1. انشر الصورة (GitHub Actions أو `docker build` + `docker push`).
-2. في Cloud Run: **Deploy container** ← *Deploy one revision from an existing container image* ← الصق `docker.io/NAMESPACE/vless-cloudrun:latest`.
+2. في Cloud Run: **Deploy container** ← *Deploy one revision from an existing container image* ← الصق `docker.io/bingosediny/vless-cloudrun:latest`.
 3. حط `UUID` (سر) و`WS_PATH=/ws`، وفعّل *Allow public access*، وخلي timeout = 3600.
 4. ابنِ رابط العميل بالمكان: `vless://UUID@HOST:443?encryption=none&security=tls&sni=HOST&fp=chrome&type=ws&host=HOST&path=%2Fws#cloudrun-vless`
 
@@ -29,7 +29,7 @@ This is the shortest path and the one that uses the image reference above.
 
 ```bash
 gcloud run deploy vless-cloudrun \
-  --image docker.io/NAMESPACE/vless-cloudrun:latest \
+  --image docker.io/bingosediny/vless-cloudrun:latest \
   --region us-central1 \
   --allow-unauthenticated \
   --port 8080 \
@@ -73,8 +73,8 @@ matters to Cloud Run.
 Or build locally:
 
 ```bash
-docker build -t NAMESPACE/vless-cloudrun:latest .
-docker push NAMESPACE/vless-cloudrun:latest
+docker build -t bingosediny/vless-cloudrun:latest .
+docker push bingosediny/vless-cloudrun:latest
 ```
 
 `XRAY_VERSION` is a build arg (default `26.11.9`).
@@ -89,7 +89,7 @@ repository into Cloud Shell, builds the Dockerfile there, pushes the result to
 Artifact Registry (`REGION-docker.pkg.dev/PROJECT/cloud-run-source-deploy/SERVICE`) and
 deploys that image. It does **not** use Docker Hub.
 
-[![Run on Google Cloud](https://deploy.cloud.run/button.svg)](https://deploy.cloud.run/?git_repo=https://github.com/USER/REPO)
+[![Run on Google Cloud](https://deploy.cloud.run/button.svg)](https://deploy.cloud.run/?git_repo=https://github.com/bingosediny/vless-cloudrun)
 
 Without the button:
 
